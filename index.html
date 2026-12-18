@@ -579,20 +579,28 @@
           </div>
           <div class="switch-panel video-gallery is-active" data-mode="field">
             <div class="video-tabs" role="tablist" aria-label="Scene">
-              <button type="button" class="video-tab is-active" data-scene="room" data-src="static/videos/novel/room.mp4">Room</button>
+              <span class="video-tab-group">Benchmarks</span>
+              <button type="button" class="video-tab is-active" data-scene="lerf__teatime" data-src="static/videos/novel/lerf__teatime.mp4">Teatime · LERF</button>
+              <button type="button" class="video-tab" data-scene="lerf__ramen" data-src="static/videos/novel/lerf__ramen.mp4">Ramen · LERF</button>
+              <button type="button" class="video-tab" data-scene="lerf__waldo_kitchen" data-src="static/videos/novel/lerf__waldo_kitchen.mp4">Waldo Kitchen · LERF</button>
+              <button type="button" class="video-tab" data-scene="mip360__bicycle" data-src="static/videos/novel/mip360__bicycle.mp4">Bicycle · Mip-NeRF 360</button>
+              <button type="button" class="video-tab" data-scene="tnt__truck" data-src="static/videos/novel/tnt__truck.mp4">Truck · Tanks & Temples</button>
+              <span class="video-tab-break" aria-hidden="true"></span>
+              <span class="video-tab-group">Captured</span>
+              <button type="button" class="video-tab" data-scene="room" data-src="static/videos/novel/room.mp4">Room</button>
               <button type="button" class="video-tab" data-scene="covered_desk" data-src="static/videos/novel/covered_desk.mp4">Covered Desk</button>
               <button type="button" class="video-tab" data-scene="snacks" data-src="static/videos/novel/snacks.mp4">Snacks</button>
               <button type="button" class="video-tab" data-scene="table" data-src="static/videos/novel/table.mp4">Table</button>
               <button type="button" class="video-tab" data-scene="blue_sofa" data-src="static/videos/novel/blue_sofa.mp4">Blue Sofa</button>
             </div>
             <div class="video-frame">
-              <video class="gallery-video" src="static/videos/novel/room.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video class="gallery-video" src="static/videos/novel/lerf__teatime.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
             <div class="video-legend">
               <span>RGB</span><span>Object feature</span><span>Object ID</span>
             </div>
             <p class="figure-card-caption">
-              Novel views rendered with 3D Gaussian Splatting along a smooth camera path. Every panel renders per-Gaussian quantities, so what you see is the 3D field itself: each object keeps one feature colour and one ID from every viewpoint, with no per-frame post-processing.
+              Novel views rendered with 3D Gaussian Splatting along the captured camera path, on standard benchmarks (LERF, Mip-NeRF 360, Tanks &amp; Temples; 360° captures circle the scene) and on our captured scenes. Every panel renders per-Gaussian quantities, so what you see is the 3D field itself: each object keeps one feature colour and one ID from every viewpoint, with no per-frame post-processing.
             </p>
           </div>
           <div class="switch-panel video-gallery" data-mode="masks" hidden>

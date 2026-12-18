@@ -2451,3 +2451,19 @@ a:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* Scene-tab groups inside a gallery (Benchmarks / Captured) */
+.video-tab-group {
+  align-self: center;
+  margin-right: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.video-tab-break {
+  flex-basis: 100%;
+  height: 0;
+}
