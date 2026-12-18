@@ -718,6 +718,28 @@
           </p>
         </div>
 
+        <h3 class="title is-4 has-text-centered result-subtitle">View Consistency in the 3D Gaussian Field</h3>
+        <div class="figure-card video-gallery reveal">
+          <div class="video-tabs" role="tablist" aria-label="Scene">
+            <button type="button" class="video-tab is-active" data-src="static/videos/novel/room.mp4">Room</button>
+            <button type="button" class="video-tab" data-src="static/videos/novel/covered_desk.mp4">Covered Desk</button>
+            <button type="button" class="video-tab" data-src="static/videos/novel/snacks.mp4">Snacks</button>
+            <button type="button" class="video-tab" data-src="static/videos/novel/table.mp4">Table</button>
+            <button type="button" class="video-tab" data-src="static/videos/novel/blue_sofa.mp4">Blue Sofa</button>
+          </div>
+          <div class="video-frame">
+            <video class="gallery-video" src="static/videos/novel/room.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="video-legend">
+            <span>RGB</span><span>Object feature</span><span>Object ID</span>
+          </div>
+          <p class="figure-card-caption">
+            Novel views rendered with 3D Gaussian Splatting along a smooth camera path. Every panel renders
+            per-Gaussian quantities, so what you see is the 3D field itself: each object keeps one feature colour and
+            one ID from every viewpoint, with no per-frame post-processing.
+          </p>
+        </div>
+
         <h3 class="title is-4 has-text-centered result-subtitle">Cross-View Mask Consistency</h3>
         <div class="figure-card video-gallery reveal">
           <div class="video-tabs" role="tablist" aria-label="Scene">
