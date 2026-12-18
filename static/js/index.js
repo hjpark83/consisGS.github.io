@@ -403,3 +403,282 @@ $(document).ready(function() {
     setupReadingProgress();
 
 })
+
+// Result video galleries: scene tabs swap the looping video
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.video-gallery').forEach(function (gallery) {
+    var video = gallery.querySelector('.gallery-video');
+    gallery.querySelectorAll('.video-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        gallery.querySelectorAll('.video-tab').forEach(function (t) { t.classList.remove('is-active'); });
+        tab.classList.add('is-active');
+        video.src = tab.dataset.src;
+        video.play().catch(function () {});
+      });
+    });
+  });
+});
+
+// Interactive MCM replay ("Watch It Refine"): SAM masks are merged pair by pair in the order MCM chose them.
+// Data per scene (asset/refine/<scene>/): labels.png (R = SAM mask index + 1, 0 = no mask),
+// merges.json ({num_initial, areas, merges: [{a, b, score, kind}]}), rgb.jpg.
+function refinePalette(n) {
+    // Same formula as the Python renderer of the static slide images.
+    const cols = [];
+    for (let i = 0; i < n; i++) {
+        const h = (i * 0.618033988749895 + 0.13) % 1;
+        const s = 0.5 + 0.35 * ((i * 0.377) % 1);
+        const v = 0.78 + 0.18 * ((i * 0.713) % 1);
+        const k = (x) => { const t = (x + h * 6) % 6; return v - v * s * Math.max(0, Math.min(t, 4 - t, 1)); };
+        cols.push([Math.round(k(5) * 255), Math.round(k(3) * 255), Math.round(k(1) * 255)]);
+    }
+    return cols;
+}
+
+function setupRefineDemo() {
+    const demo = document.querySelector('.refine-demo');
+    if (!demo) return;
+
+    const scenes = {
+        figurines: { frame: '00005', label: 'Figurines' },
+        ramen: { frame: '00001', label: 'Ramen' },
+        blue_sofa: { frame: '00027', label: 'Blue Sofa' },
+        teatime: { frame: '00000', label: 'Teatime' },
+        room: { frame: '00007', label: 'Room' },
+        snacks: { frame: '00019', label: 'Snacks' },
+        covered_desk: { frame: '00022', label: 'Covered Desk' },
+    };
+
+    const canvas = demo.querySelector('.refine-demo-canvas');
+    const ctx = canvas.getContext('2d');
+    const gtImg = demo.querySelector('.refine-demo-gt');
+    const slider = demo.querySelector('.refine-demo-slider');
+    const playBtn = demo.querySelector('.refine-demo-play');
+    const status = demo.querySelector('.refine-demo-status');
+    const tooltip = demo.querySelector('.refine-demo-tooltip');
+    const loading = demo.querySelector('.refine-demo-loading');
+    const tabs = Array.from(demo.querySelectorAll('.refine-demo-tab'));
+    const viewBtns = Array.from(demo.querySelectorAll('.refine-demo-view'));
+
+    let data = null;          // merges.json
+    let labels = null;        // Int16Array, SAM mask index per pixel (-1 none)
+    let rgbPixels = null;     // Uint8ClampedArray of the photo
+    let palette = [];
+    let roots = null;         // SAM mask index -> current region representative
+    let memberCount = null;   // representative -> number of SAM masks
+    let step = 0;
+    let view = 'masks';
+    let hoverRoot = -1;
+    let flashRoot = -1;
+    let timer = null;
+    let loadToken = 0;
+
+    function loadImage(src) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = src;
+        });
+    }
+
+    function pixelsOf(img) {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const cx = c.getContext('2d', { willReadFrequently: true });
+        cx.drawImage(img, 0, 0);
+        return cx.getImageData(0, 0, c.width, c.height).data;
+    }
+
+    function computeState(k) {
+        const n = data.num_initial;
+        const parent = Array.from({ length: n }, (_, i) => i);
+        const area = data.areas.slice();
+        const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+        let last = -1;
+        for (let i = 0; i < k; i++) {
+            const m = data.merges[i];
+            const ra = find(m.a), rb = find(m.b);
+            if (ra === rb) continue;
+            const keep = area[ra] >= area[rb] ? ra : rb;   // merged region keeps the larger one's colour
+            const drop = keep === ra ? rb : ra;
+            parent[drop] = keep;
+            area[keep] += area[drop];
+            last = keep;
+        }
+        roots = new Int32Array(n);
+        memberCount = new Int32Array(n);
+        for (let i = 0; i < n; i++) { roots[i] = find(i); memberCount[roots[i]] += 1; }
+        flashRoot = last;
+    }
+
+    function regionAt(p) {
+        const l = labels[p];
+        return l < 0 ? -1 : roots[l];
+    }
+
+    function draw() {
+        if (!data) return;
+        const w = data.width, h = data.height;
+        const out = ctx.createImageData(w, h);
+        const o = out.data;
+        const overlay = view === 'overlay';
+        for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+                const p = y * w + x;
+                const r = regionAt(p);
+                const q = p * 4;
+                let cr = 0, cg = 0, cb = 0;
+                if (r >= 0) { const c = palette[r]; cr = c[0]; cg = c[1]; cb = c[2]; }
+                if (overlay) {
+                    const a = r >= 0 ? 0.55 : 0.0;
+                    cr = rgbPixels[q] * (1 - a) + cr * a;
+                    cg = rgbPixels[q + 1] * (1 - a) + cg * a;
+                    cb = rgbPixels[q + 2] * (1 - a) + cb * a;
+                }
+                if (hoverRoot >= 0 && r !== hoverRoot) { cr *= 0.35; cg *= 0.35; cb *= 0.35; }
+                const edge = (x + 1 < w && regionAt(p + 1) !== r) || (y + 1 < h && regionAt(p + w) !== r);
+                if (edge) {
+                    const hl = (r === flashRoot && step > 0) || (r === hoverRoot);
+                    cr = cg = cb = hl ? 255 : 0;
+                }
+                o[q] = cr; o[q + 1] = cg; o[q + 2] = cb; o[q + 3] = 255;
+            }
+        }
+        ctx.putImageData(out, 0, 0);
+    }
+
+    function updateStatus() {
+        const total = data.merges.length;
+        const regions = data.num_initial - step;
+        let text;
+        if (step === 0) {
+            text = `SAM initial: ${data.num_initial} masks`;
+        } else {
+            const m = data.merges[step - 1];
+            const why = m.kind === 'containment' ? 'containment merge' : `S(i,j) = ${m.score.toFixed(3)}`;
+            text = `Step ${step} / ${total} · ${why} · ${regions} masks`;
+            if (step === total) text += ` (refined; next best pair falls below τ = ${data.threshold})`;
+        }
+        status.textContent = text;
+    }
+
+    function setStep(k) {
+        step = Math.max(0, Math.min(k, data.merges.length));
+        slider.value = String(step);
+        computeState(step);
+        updateStatus();
+        draw();
+    }
+
+    function stop() {
+        if (timer !== null) { window.clearInterval(timer); timer = null; }
+        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        playBtn.setAttribute('aria-label', 'Play');
+    }
+
+    function play() {
+        if (!data) return;
+        if (step >= data.merges.length) setStep(0);
+        const total = data.merges.length;
+        const interval = Math.max(60, Math.min(450, 6000 / Math.max(total, 1)));
+        timer = window.setInterval(() => {
+            if (step >= data.merges.length) { stop(); return; }
+            setStep(step + 1);
+        }, interval);
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        playBtn.setAttribute('aria-label', 'Pause');
+    }
+
+    function setView(v) {
+        view = v;
+        viewBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.view === v));
+        demo.classList.toggle('show-gt', v === 'gt');
+        draw();
+    }
+
+    async function loadScene(key) {
+        const token = ++loadToken;
+        stop();
+        const scene = scenes[key];
+        const base = `asset/refine/${key}/`;
+        loading.hidden = false;
+        loading.textContent = 'Loading…';
+        try {
+            const [json, labImg, rgbImg] = await Promise.all([
+                fetch(base + 'merges.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+                loadImage(base + 'labels.png'),
+                loadImage(base + 'rgb.jpg'),
+            ]);
+            if (token !== loadToken) return;
+            data = json;
+            const lp = pixelsOf(labImg);
+            labels = new Int16Array(data.width * data.height);
+            for (let i = 0; i < labels.length; i++) labels[i] = lp[i * 4] - 1;
+            rgbPixels = pixelsOf(rgbImg);
+            palette = refinePalette(data.num_initial);
+            canvas.width = data.width;
+            canvas.height = data.height;
+            gtImg.src = `asset/slide/${key}/${scene.frame}_gt.png`;
+            gtImg.alt = `${scene.label} ground truth`;
+            slider.max = String(data.merges.length);
+            hoverRoot = -1;
+            loading.hidden = true;
+            setStep(0);
+        } catch (err) {
+            if (token !== loadToken) return;
+            data = null;
+            loading.textContent = 'Replay data for this scene is not available yet.';
+        }
+    }
+
+    slider.addEventListener('input', () => { stop(); setStep(parseInt(slider.value, 10)); });
+    playBtn.addEventListener('click', () => (timer === null ? play() : stop()));
+    viewBtns.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
+        loadScene(tab.dataset.scene);
+    }));
+
+    canvas.addEventListener('mousemove', (ev) => {
+        if (!data || view === 'gt') return;
+        const rect = canvas.getBoundingClientRect();
+        const x = Math.floor((ev.clientX - rect.left) * data.width / rect.width);
+        const y = Math.floor((ev.clientY - rect.top) * data.height / rect.height);
+        if (x < 0 || y < 0 || x >= data.width || y >= data.height) return;
+        const r = regionAt(y * data.width + x);
+        if (r !== hoverRoot) {
+            hoverRoot = r;
+            draw();
+        }
+        if (r >= 0) {
+            const n = memberCount[r];
+            tooltip.textContent = n === 1 ? '1 SAM mask (unchanged)' : `${n} SAM masks merged`;
+            tooltip.hidden = false;
+            tooltip.style.left = `${ev.clientX - rect.left + 14}px`;
+            tooltip.style.top = `${ev.clientY - rect.top + 14}px`;
+        } else {
+            tooltip.hidden = true;
+        }
+    });
+    canvas.addEventListener('mouseleave', () => {
+        tooltip.hidden = true;
+        if (hoverRoot !== -1) { hoverRoot = -1; draw(); }
+    });
+
+    // Start when the demo first scrolls into view, then autoplay once.
+    let started = false;
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (e.isIntersecting && !started) {
+                started = true;
+                const active = tabs.find((t) => t.classList.contains('is-active')) || tabs[0];
+                loadScene(active.dataset.scene).then(() => { if (data) play(); });
+            }
+        });
+    }, { threshold: 0.25 });
+    io.observe(demo);
+}
+
+document.addEventListener('DOMContentLoaded', setupRefineDemo);

@@ -207,6 +207,10 @@
       <span class="section-nav-dot"></span>
       <span class="section-nav-label">Results</span>
     </a>
+    <a href="#poster" class="section-nav-link" data-section="poster">
+      <span class="section-nav-dot"></span>
+      <span class="section-nav-label">Poster</span>
+    </a>
     <a href="#BibTeX" class="section-nav-link" data-section="BibTeX">
       <span class="section-nav-dot"></span>
       <span class="section-nav-label">BibTeX</span>
@@ -291,6 +295,13 @@
                   <span>Poster</span>
                 </a>
               </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/spaces/HJo0on0803/ConsisGS_MCM" target="_blank" rel="noopener"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon hf-icon" aria-hidden="true">🤗</span>
+                  <span>Demo</span>
+                </a>
+              </span>
             </div>
 
             <div class="hero-stats reveal">
@@ -314,7 +325,7 @@
               <div class="comparison-slider-viewport">
                 
                 <article class="comparison-slide is-active" data-dataset="Figurines">
-                  <span class="comparison-dataset">Figurines</span>
+                  <span class="comparison-dataset">Figurines · LERF</span>
                   <div class="comparison-grid">
                     <figure class="comparison-panel">
                       <img src="asset/slide/figurines/00005_gt.png" alt="Figurines ground truth" loading="lazy"/>
@@ -333,9 +344,29 @@
                     Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Figurines scene. 
                     In this cluttered roomtop scene with many small objects, the initial SAM mask often produces fragmented or overly fine-grained predictions, whereas our method yields cleaner object-level masks with more consistent identities.</p>
                 </article>
+
+                <article class="comparison-slide" data-dataset="Teatime">
+                  <span class="comparison-dataset">Teatime · LERF</span>
+                  <div class="comparison-grid">
+                    <figure class="comparison-panel">
+                      <img src="asset/slide/teatime/00000_gt.png" alt="Teatime ground truth" loading="lazy"/>
+                      <figcaption>GT</figcaption>
+                    </figure>
+                    <figure class="comparison-panel">
+                      <img src="asset/slide/teatime/00000_init.png" alt="Teatime SAM initial mask" loading="lazy"/>
+                      <figcaption>SAM Initial Mask</figcaption>
+                    </figure>
+                    <figure class="comparison-panel ">
+                      <img src="asset/slide/teatime/00000_refined.png" alt="Teatime refined mask" loading="lazy"/>
+                      <figcaption>Refined Mask</figcaption>
+                    </figure>
+                  </div>
+                  <p class="comparison-caption">Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Teatime scene. 
+                  When looking at the sheep and bear dolls, over-segmented masks are merged into object-level units.</p>
+                </article>
                 
                 <article class="comparison-slide" data-dataset="Ramen">
-                  <span class="comparison-dataset">Ramen</span>
+                  <span class="comparison-dataset">Ramen · LERF</span>
                   <div class="comparison-grid">
                     <figure class="comparison-panel">
                       <img src="asset/slide/ramen/00001_gt.png" alt="Ramen ground truth" loading="lazy"/>
@@ -373,25 +404,7 @@
                     While the initial SAM mask produces fragmented predictions such as sunglasses and piggy-like doll, our method consolidates them into a cleaner and more coherent object-level segmentation.</p>
                 </article>
 
-                <article class="comparison-slide" data-dataset="Teatime">
-                  <span class="comparison-dataset">Teatime</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/teatime/00000_gt.png" alt="Teatime ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/teatime/00000_init.png" alt="Teatime SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel ">
-                      <img src="asset/slide/teatime/00000_refined.png" alt="Teatime refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Teatime scene. 
-                  When looking at the sheep and bear dolls, over-segmented masks are merged into object-level units.</p>
-                </article>
+                
 
                 <article class="comparison-slide" data-dataset="room">
                   <span class="comparison-dataset">Room</span>
@@ -605,28 +618,42 @@
 
         <div class="merge-dial-eyebrow"><i class="fas fa-hand-pointer"></i> Interactive Demo</div>
         <h3 class="title is-4 has-text-centered merge-dial-title">Watch It Refine</h3>
-        <div class="merge-dial reveal">
-          <div class="merge-dial-tabs">
-            <button type="button" class="merge-dial-tab is-active" data-scene="figurines">Figurines</button>
-            <button type="button" class="merge-dial-tab" data-scene="ramen">Ramen</button>
-            <button type="button" class="merge-dial-tab" data-scene="blue_sofa">Blue Sofa</button>
-            <button type="button" class="merge-dial-tab" data-scene="teatime">Teatime</button>
-            <button type="button" class="merge-dial-tab" data-scene="room">Room</button>
-            <button type="button" class="merge-dial-tab" data-scene="snacks">Snacks</button>
-            <button type="button" class="merge-dial-tab" data-scene="covered_desk">Covered Desk</button>
+        <p class="refine-demo-intro has-text-centered">
+          Drag the slider (or press play) to replay MCM on one view: starting from the SAM masks, the pair with the
+          highest composite score \(S(i,j)\) is merged at every step until no pair passes \(\tau_{merge}\).
+          Hover over a region to see how many SAM masks it was built from.
+        </p>
+        <div class="refine-demo reveal">
+          <div class="refine-demo-tabs" role="tablist" aria-label="Scene">
+            <button type="button" class="refine-demo-tab is-active" data-scene="figurines">Figurines · LERF</button>
+            <button type="button" class="refine-demo-tab" data-scene="teatime">Teatime · LERF</button>
+            <button type="button" class="refine-demo-tab" data-scene="ramen">Ramen · LERF</button>
+            <button type="button" class="refine-demo-tab" data-scene="blue_sofa">Blue Sofa</button>
+            <button type="button" class="refine-demo-tab" data-scene="room">Room</button>
+            <button type="button" class="refine-demo-tab" data-scene="snacks">Snacks</button>
+            <button type="button" class="refine-demo-tab" data-scene="covered_desk">Covered Desk</button>
           </div>
 
-          <div class="merge-dial-image-wrap">
-            <img class="merge-dial-frame is-active" data-index="0" src="asset/slide/figurines/00005_gt.png" alt="Figurines ground truth" draggable="false"/>
-            <img class="merge-dial-frame" data-index="1" src="asset/slide/figurines/00005_init.png" alt="Figurines SAM initial mask" draggable="false"/>
-            <img class="merge-dial-frame" data-index="2" src="asset/slide/figurines/00005_refined.png" alt="Figurines refined mask" draggable="false"/>
+          <div class="refine-demo-stage">
+            <canvas class="refine-demo-canvas" aria-label="MCM merge replay"></canvas>
+            <img class="refine-demo-gt" alt="Ground truth" draggable="false"/>
+            <div class="refine-demo-tooltip" hidden></div>
+            <div class="refine-demo-loading">Loading…</div>
           </div>
 
-          <div class="merge-dial-labels">
-            <span class="merge-dial-label is-active" data-index="0">GT</span>
-            <span class="merge-dial-label" data-index="1">SAM Initial Mask</span>
-            <span class="merge-dial-label" data-index="2">Refined Mask</span>
+          <div class="refine-demo-controls">
+            <button type="button" class="refine-demo-play" aria-label="Play"><i class="fas fa-play"></i></button>
+            <div class="refine-demo-slider-wrap">
+              <input type="range" class="refine-demo-slider" min="0" max="1" value="0" step="1" aria-label="Merge step"/>
+              <div class="refine-demo-ends"><span>SAM initial</span><span>Refined</span></div>
+            </div>
+            <div class="refine-demo-views" role="group" aria-label="Display">
+              <button type="button" class="refine-demo-view is-active" data-view="masks">Masks</button>
+              <button type="button" class="refine-demo-view" data-view="overlay">Overlay</button>
+              <button type="button" class="refine-demo-view" data-view="gt">GT</button>
+            </div>
           </div>
+          <p class="refine-demo-status" aria-live="polite"></p>
         </div>
 
         <h3 class="title is-4 has-text-centered contribution-subtitle">Contributions</h3>
@@ -688,6 +715,51 @@
           </figure>
           <p class="figure-card-caption">
             Unlike the GaussianGrouping baseline, which over-segments and drifts across views, our masks stay clean and consistent as the viewpoint changes.
+          </p>
+        </div>
+
+        <h3 class="title is-4 has-text-centered result-subtitle">Cross-View Mask Consistency</h3>
+        <div class="figure-card video-gallery reveal">
+          <div class="video-tabs" role="tablist" aria-label="Scene">
+            <button type="button" class="video-tab is-active" data-src="static/videos/results/consistency_room.mp4">Room</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/consistency_table.mp4">Table</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/consistency_covered_desk.mp4">Covered Desk</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/consistency_blue_sofa.mp4">Blue Sofa</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/consistency_snacks.mp4">Snacks</button>
+          </div>
+          <div class="video-frame">
+            <video class="gallery-video" src="static/videos/results/consistency_room.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="video-legend">
+            <span>Input view</span><span>Original masks (per view)</span><span>Ours (3D-consistent IDs)</span>
+          </div>
+          <p class="figure-card-caption">
+            Every training view, one after another. The original masks are predicted per view and get arbitrary colours,
+            so the same object changes colour from frame to frame. Our IDs live on the Gaussians: an object keeps one
+            colour across all viewpoints, and every pixel is assigned to an object.
+          </p>
+        </div>
+
+        <h3 class="title is-4 has-text-centered result-subtitle">Part- and Object-Level Grouping</h3>
+        <div class="figure-card video-gallery reveal">
+          <div class="video-tabs" role="tablist" aria-label="Scene">
+            <button type="button" class="video-tab is-active" data-src="static/videos/results/hierarchy_covered_desk.mp4">Covered Desk</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_snacks.mp4">Snacks</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_table.mp4">Table</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_office_desk.mp4">Office Desk</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_sofa.mp4">Sofa</button>
+            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_room.mp4">Room</button>
+          </div>
+          <div class="video-frame">
+            <video class="gallery-video" src="static/videos/results/hierarchy_covered_desk.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="video-legend video-legend-4">
+            <span>Input view</span><span>Original masks (per view)</span><span>Ours: part level</span><span>Ours: object level</span>
+          </div>
+          <p class="figure-card-caption">
+            Over-segmentation is resolved with a two-level hierarchy. Parts (a bottle cap, a plush toy's arms, the neck of
+            a ukulele, a keyboard's keys) are grouped into whole objects when multi-granularity SAM masks hold them together
+            in most views, while separate objects, such as a toy standing in a basket, stay apart.
           </p>
         </div>
 
@@ -817,11 +889,32 @@
 
 
 
+<!-- Poster -->
+<section class="section has-wave-top" id="poster">
+  <svg class="section-wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C360,40 1080,0 1440,20"/></svg>
+  <div class="container is-max-desktop">
+    <div class="section-kicker"><span class="section-kicker-num">04</span></div>
+    <h2 class="title is-3 has-text-centered">Poster</h2>
+    <div class="poster-wrap reveal">
+      <a href="static/pdfs/poster.pdf" target="_blank" rel="noopener" class="poster-link" aria-label="Open the poster PDF">
+        <img src="asset/poster_preview.jpg" alt="ICPR 2026 poster" loading="lazy" class="poster-image"/>
+      </a>
+      <div class="poster-actions">
+        <a href="static/pdfs/poster.pdf" target="_blank" rel="noopener" class="button is-dark is-rounded">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span>
+          <span>Poster (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End poster -->
+
 <!--BibTex citation -->
-  <section class="section has-wave-top" id="BibTeX">
+  <section class="section hero is-light has-wave-top" id="BibTeX">
     <svg class="section-wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0,20 C360,40 1080,0 1440,20"/></svg>
     <div class="container is-max-desktop content">
-      <div class="section-kicker"><span class="section-kicker-num">04</span></div>
+      <div class="section-kicker"><span class="section-kicker-num">05</span></div>
       <h2 class="title is-3 has-text-centered">BibTeX</h2>
 
       <div class="bibtex-card">
@@ -829,13 +922,15 @@
           <i class="fas fa-copy"></i>
           <span class="copy-text">Copy</span>
         </button>
-        <pre id="bibtex-code"><code>@inproceedings{park2026consistent,
-        title={Consistent Scene Understanding in 3D Gaussian Splatting via Multi-Cue Mask Refinement},
-        author={Park, Hyunjoon and Cho, Donghyeon},
-        booktitle={International Conference on Pattern Recognition (ICPR)},
-        year={2026},
-        url={https://hjpark83.github.io/consisGS.github.io/}
-      }</code></pre>
+        <pre id="bibtex-code"><code>@misc{park2026consistentsceneunderstanding3d,
+      title={Consistent Scene Understanding in 3D Gaussian Splatting via Multi-Cue Mask Refinement}, 
+      author={Hyunjoon Park and Donghyeon Cho},
+      year={2026},
+      eprint={2607.01708},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2607.01708}, 
+}</code></pre>
       </div>
     </div>
   </section>
