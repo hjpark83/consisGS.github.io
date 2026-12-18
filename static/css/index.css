@@ -2287,3 +2287,57 @@ a:focus {
   font-size: 1.05em;
   line-height: 1;
 }
+
+/* Switch cards: segmented mode control above the scene tabs */
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.1rem;
+  padding: 0.3rem;
+  background: var(--background-accent);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+}
+
+.mode-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mode-tab:hover {
+  color: var(--text-primary);
+}
+
+.mode-tab.is-active {
+  background: var(--background-primary);
+  color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.switch-panel[hidden] {
+  display: none;
+}
+
+.switch-card .video-tabs {
+  margin-bottom: 0.9rem;
+}
+
+@media screen and (max-width: 640px) {
+  .mode-tab {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.75rem;
+  }
+}

@@ -695,94 +695,93 @@
         <div class="section-kicker"><span class="section-kicker-num">03</span></div>
         <h2 class="title is-3 has-text-centered">Results</h2>
 
-        <h3 class="title is-4 has-text-centered result-subtitle">Qualitative Result</h3>
-        <div class="figure-card reveal">
-          <figure class="image">
-            <img src="asset/Qualitative_results.png" alt="Qualitative results" loading="lazy" class="lightbox-trigger"/>
-          </figure>
-          <p class="figure-card-caption">
-            Our refinement stays faithful to the scene and consistent across viewpoints, shown here against three baselines.
-          </p>
-          <p class="qualitative-note has-text-centered">
-            * For clearer visualization, this figure enhances edge visibility and overlays object IDs on the masks.
-          </p>
+        <h3 class="title is-4 has-text-centered result-subtitle">Qualitative Results</h3>
+        <div class="figure-card switch-card reveal">
+          <div class="mode-tabs" role="tablist" aria-label="Qualitative results">
+            <button type="button" class="mode-tab is-active" data-mode="baselines">Comparison with baselines</button>
+            <button type="button" class="mode-tab" data-mode="hierarchy">Parts → objects</button>
+          </div>
+          <div class="switch-panel is-active" data-mode="baselines">
+            <figure class="image">
+              <img src="asset/Qualitative_results.png" alt="Qualitative results" loading="lazy" class="lightbox-trigger"/>
+            </figure>
+            <p class="figure-card-caption">
+              Our refinement stays faithful to the scene and consistent across viewpoints, shown here against three baselines.
+            </p>
+            <p class="qualitative-note has-text-centered">* For clearer visualization, this figure enhances edge visibility and overlays object IDs on the masks.</p>
+          </div>
+          <div class="switch-panel video-gallery" data-mode="hierarchy" hidden>
+            <div class="video-tabs" role="tablist" aria-label="Scene">
+              <button type="button" class="video-tab is-active" data-scene="covered_desk" data-src="static/videos/results/hierarchy_covered_desk.mp4">Covered Desk</button>
+              <button type="button" class="video-tab" data-scene="snacks" data-src="static/videos/results/hierarchy_snacks.mp4">Snacks</button>
+              <button type="button" class="video-tab" data-scene="table" data-src="static/videos/results/hierarchy_table.mp4">Table</button>
+              <button type="button" class="video-tab" data-scene="office_desk" data-src="static/videos/results/hierarchy_office_desk.mp4">Office Desk</button>
+              <button type="button" class="video-tab" data-scene="sofa" data-src="static/videos/results/hierarchy_sofa.mp4">Sofa</button>
+              <button type="button" class="video-tab" data-scene="room" data-src="static/videos/results/hierarchy_room.mp4">Room</button>
+            </div>
+            <div class="video-frame">
+              <video class="gallery-video" data-lazy-src="static/videos/results/hierarchy_covered_desk.mp4" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="video-legend video-legend-4">
+              <span>Input view</span><span>Original masks (per view)</span><span>Ours: part level</span><span>Ours: object level</span>
+            </div>
+            <p class="figure-card-caption">
+              Over-segmentation is resolved with a two-level hierarchy. Parts (a bottle cap, a plush toy's arms, the neck of a ukulele, a keyboard's keys) are grouped into whole objects when multi-granularity SAM masks hold them together in most views, while separate objects, such as a toy standing in a basket, stay apart.
+            </p>
+          </div>
         </div>
 
         <h3 class="title is-4 has-text-centered result-subtitle">View Consistency</h3>
-        <div class="figure-card reveal">
-          <figure class="image">
-            <img src="asset/View_consistency.png" alt="View consistency results" loading="lazy" class="lightbox-trigger"/>
-          </figure>
-          <p class="figure-card-caption">
-            Unlike the GaussianGrouping baseline, which over-segments and drifts across views, our masks stay clean and consistent as the viewpoint changes.
-          </p>
-        </div>
-
-        <h3 class="title is-4 has-text-centered result-subtitle">View Consistency in the 3D Gaussian Field</h3>
-        <div class="figure-card video-gallery reveal">
-          <div class="video-tabs" role="tablist" aria-label="Scene">
-            <button type="button" class="video-tab is-active" data-src="static/videos/novel/room.mp4">Room</button>
-            <button type="button" class="video-tab" data-src="static/videos/novel/covered_desk.mp4">Covered Desk</button>
-            <button type="button" class="video-tab" data-src="static/videos/novel/snacks.mp4">Snacks</button>
-            <button type="button" class="video-tab" data-src="static/videos/novel/table.mp4">Table</button>
-            <button type="button" class="video-tab" data-src="static/videos/novel/blue_sofa.mp4">Blue Sofa</button>
+        <div class="figure-card switch-card reveal">
+          <div class="mode-tabs" role="tablist" aria-label="View consistency">
+            <button type="button" class="mode-tab is-active" data-mode="field">3D Gaussian field</button>
+            <button type="button" class="mode-tab" data-mode="masks">Per-view masks</button>
+            <button type="button" class="mode-tab" data-mode="gg">vs. Gaussian Grouping</button>
           </div>
-          <div class="video-frame">
-            <video class="gallery-video" src="static/videos/novel/room.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="switch-panel video-gallery is-active" data-mode="field">
+            <div class="video-tabs" role="tablist" aria-label="Scene">
+              <button type="button" class="video-tab is-active" data-scene="room" data-src="static/videos/novel/room.mp4">Room</button>
+              <button type="button" class="video-tab" data-scene="covered_desk" data-src="static/videos/novel/covered_desk.mp4">Covered Desk</button>
+              <button type="button" class="video-tab" data-scene="snacks" data-src="static/videos/novel/snacks.mp4">Snacks</button>
+              <button type="button" class="video-tab" data-scene="table" data-src="static/videos/novel/table.mp4">Table</button>
+              <button type="button" class="video-tab" data-scene="blue_sofa" data-src="static/videos/novel/blue_sofa.mp4">Blue Sofa</button>
+            </div>
+            <div class="video-frame">
+              <video class="gallery-video" src="static/videos/novel/room.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            </div>
+            <div class="video-legend">
+              <span>RGB</span><span>Object feature</span><span>Object ID</span>
+            </div>
+            <p class="figure-card-caption">
+              Novel views rendered with 3D Gaussian Splatting along a smooth camera path. Every panel renders per-Gaussian quantities, so what you see is the 3D field itself: each object keeps one feature colour and one ID from every viewpoint, with no per-frame post-processing.
+            </p>
           </div>
-          <div class="video-legend">
-            <span>RGB</span><span>Object feature</span><span>Object ID</span>
+          <div class="switch-panel video-gallery" data-mode="masks" hidden>
+            <div class="video-tabs" role="tablist" aria-label="Scene">
+              <button type="button" class="video-tab is-active" data-scene="room" data-src="static/videos/results/consistency_room.mp4">Room</button>
+              <button type="button" class="video-tab" data-scene="covered_desk" data-src="static/videos/results/consistency_covered_desk.mp4">Covered Desk</button>
+              <button type="button" class="video-tab" data-scene="snacks" data-src="static/videos/results/consistency_snacks.mp4">Snacks</button>
+              <button type="button" class="video-tab" data-scene="table" data-src="static/videos/results/consistency_table.mp4">Table</button>
+              <button type="button" class="video-tab" data-scene="blue_sofa" data-src="static/videos/results/consistency_blue_sofa.mp4">Blue Sofa</button>
+            </div>
+            <div class="video-frame">
+              <video class="gallery-video" data-lazy-src="static/videos/results/consistency_room.mp4" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="video-legend">
+              <span>Input view</span><span>Original masks (per view)</span><span>Ours (3D-consistent IDs)</span>
+            </div>
+            <p class="figure-card-caption">
+              Every training view, one after another. The original masks are predicted per view and get arbitrary colours, so the same object changes colour from frame to frame. Our IDs live on the Gaussians: an object keeps one colour across all viewpoints, and every pixel is assigned to an object.
+            </p>
           </div>
-          <p class="figure-card-caption">
-            Novel views rendered with 3D Gaussian Splatting along a smooth camera path. Every panel renders
-            per-Gaussian quantities, so what you see is the 3D field itself: each object keeps one feature colour and
-            one ID from every viewpoint, with no per-frame post-processing.
-          </p>
-        </div>
-
-        <h3 class="title is-4 has-text-centered result-subtitle">Cross-View Mask Consistency</h3>
-        <div class="figure-card video-gallery reveal">
-          <div class="video-tabs" role="tablist" aria-label="Scene">
-            <button type="button" class="video-tab is-active" data-src="static/videos/results/consistency_room.mp4">Room</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/consistency_table.mp4">Table</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/consistency_covered_desk.mp4">Covered Desk</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/consistency_blue_sofa.mp4">Blue Sofa</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/consistency_snacks.mp4">Snacks</button>
+          <div class="switch-panel" data-mode="gg" hidden>
+            <figure class="image">
+              <img src="asset/View_consistency.png" alt="View consistency compared with Gaussian Grouping" loading="lazy" class="lightbox-trigger"/>
+            </figure>
+            <p class="figure-card-caption">
+              Unlike the GaussianGrouping baseline, which over-segments and drifts across views, our masks stay clean and consistent as the viewpoint changes.
+            </p>
           </div>
-          <div class="video-frame">
-            <video class="gallery-video" src="static/videos/results/consistency_room.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          </div>
-          <div class="video-legend">
-            <span>Input view</span><span>Original masks (per view)</span><span>Ours (3D-consistent IDs)</span>
-          </div>
-          <p class="figure-card-caption">
-            Every training view, one after another. The original masks are predicted per view and get arbitrary colours,
-            so the same object changes colour from frame to frame. Our IDs live on the Gaussians: an object keeps one
-            colour across all viewpoints, and every pixel is assigned to an object.
-          </p>
-        </div>
-
-        <h3 class="title is-4 has-text-centered result-subtitle">Part- and Object-Level Grouping</h3>
-        <div class="figure-card video-gallery reveal">
-          <div class="video-tabs" role="tablist" aria-label="Scene">
-            <button type="button" class="video-tab is-active" data-src="static/videos/results/hierarchy_covered_desk.mp4">Covered Desk</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_snacks.mp4">Snacks</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_table.mp4">Table</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_office_desk.mp4">Office Desk</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_sofa.mp4">Sofa</button>
-            <button type="button" class="video-tab" data-src="static/videos/results/hierarchy_room.mp4">Room</button>
-          </div>
-          <div class="video-frame">
-            <video class="gallery-video" src="static/videos/results/hierarchy_covered_desk.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          </div>
-          <div class="video-legend video-legend-4">
-            <span>Input view</span><span>Original masks (per view)</span><span>Ours: part level</span><span>Ours: object level</span>
-          </div>
-          <p class="figure-card-caption">
-            Over-segmentation is resolved with a two-level hierarchy. Parts (a bottle cap, a plush toy's arms, the neck of
-            a ukulele, a keyboard's keys) are grouped into whole objects when multi-granularity SAM masks hold them together
-            in most views, while separate objects, such as a toy standing in a basket, stay apart.
-          </p>
         </div>
 
         <h3 class="title is-4 has-text-centered result-subtitle">Quantitative Result</h3>

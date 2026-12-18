@@ -682,3 +682,32 @@ function setupRefineDemo() {
 }
 
 document.addEventListener('DOMContentLoaded', setupRefineDemo);
+
+// Switch cards: one figure card, several views of the same result (mode buttons).
+// The chosen scene is kept when switching between video modes; hidden videos are paused and load lazily.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.switch-card').forEach(function (card) {
+    var modeTabs = Array.from(card.querySelectorAll('.mode-tab'));
+    var panels = Array.from(card.querySelectorAll('.switch-panel'));
+    modeTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var current = card.querySelector('.switch-panel.is-active');
+        var activeScene = current ? current.querySelector('.video-tab.is-active') : null;
+        var sceneKey = activeScene ? activeScene.dataset.scene : null;
+        modeTabs.forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+        panels.forEach(function (panel) {
+          var on = panel.dataset.mode === tab.dataset.mode;
+          panel.classList.toggle('is-active', on);
+          panel.hidden = !on;
+          var video = panel.querySelector('video');
+          if (!video) return;
+          if (!on) { video.pause(); return; }
+          var same = sceneKey ? panel.querySelector('.video-tab[data-scene="' + sceneKey + '"]') : null;
+          if (same) { same.click(); return; }  // the gallery handler sets the source and plays
+          if (!video.getAttribute('src') && video.dataset.lazySrc) video.src = video.dataset.lazySrc;
+          video.play().catch(function () {});
+        });
+      });
+    });
+  });
+});
