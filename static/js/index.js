@@ -451,14 +451,18 @@ function setupRefineDemo() {
 
     const canvas = demo.querySelector('.refine-demo-canvas');
     const ctx = canvas.getContext('2d');
-    const gtImg = demo.querySelector('.refine-demo-gt');
+    const photo = demo.querySelector('.refine-demo-photo');           // left panel: input view or GT
+    const caption = demo.querySelector('.refine-demo-caption');
+    const leftBtns = Array.from(demo.querySelectorAll('.refine-demo-view[data-left]'));
     const slider = demo.querySelector('.refine-demo-slider');
     const playBtn = demo.querySelector('.refine-demo-play');
     const status = demo.querySelector('.refine-demo-status');
     const tooltip = demo.querySelector('.refine-demo-tooltip');
     const loading = demo.querySelector('.refine-demo-loading');
     const tabs = Array.from(demo.querySelectorAll('.refine-demo-tab'));
-    const viewBtns = Array.from(demo.querySelectorAll('.refine-demo-view'));
+    const viewBtns = Array.from(demo.querySelectorAll('.refine-demo-view[data-view]'));
+    let left = 'photo';
+    let currentKey = null;
 
     let data = null;          // merges.json
     let labels = null;        // Int16Array, SAM mask index per pixel (-1 none)
@@ -594,8 +598,16 @@ function setupRefineDemo() {
     function setView(v) {
         view = v;
         viewBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.view === v));
-        demo.classList.toggle('show-gt', v === 'gt');
         draw();
+    }
+
+    function setLeft(which) {
+        left = which;
+        leftBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.left === which));
+        if (!currentKey) return;
+        const scene = scenes[currentKey];
+        photo.src = which === 'gt' ? `asset/slide/${currentKey}/${scene.frame}_gt.png` : `asset/refine/${currentKey}/rgb.jpg`;
+        photo.alt = `${scene.label} ${which === 'gt' ? 'ground truth' : 'input view'}`;
     }
 
     async function loadScene(key) {
@@ -620,8 +632,10 @@ function setupRefineDemo() {
             palette = refinePalette(data.num_initial);
             canvas.width = data.width;
             canvas.height = data.height;
-            gtImg.src = `asset/slide/${key}/${scene.frame}_gt.png`;
-            gtImg.alt = `${scene.label} ground truth`;
+            currentKey = key;
+            setLeft(left);
+            const tab = tabs.find((t) => t.dataset.scene === key);
+            if (caption) caption.textContent = tab && tab.dataset.caption ? tab.dataset.caption : '';
             slider.max = String(data.merges.length);
             hoverRoot = -1;
             loading.hidden = true;
@@ -636,6 +650,7 @@ function setupRefineDemo() {
     slider.addEventListener('input', () => { stop(); setStep(parseInt(slider.value, 10)); });
     playBtn.addEventListener('click', () => (timer === null ? play() : stop()));
     viewBtns.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+    leftBtns.forEach((b) => b.addEventListener('click', () => setLeft(b.dataset.left)));
     tabs.forEach((tab) => tab.addEventListener('click', () => {
         tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
         loadScene(tab.dataset.scene);

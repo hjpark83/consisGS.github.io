@@ -321,181 +321,56 @@
               </div>
             </div>
 
-            <div class="qualitative-slider comparison-slider hero-preview-slider" data-autoplay-ms="10000">
-              <div class="comparison-slider-viewport">
-                
-                <article class="comparison-slide is-active" data-dataset="Figurines">
-                  <span class="comparison-dataset">Figurines · LERF</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/figurines/00005_gt.png" alt="Figurines ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/figurines/00005_init.png" alt="Figurines SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/figurines/00005_refined.png" alt="Figurines refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">
-                    Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Figurines scene. 
-                    In this cluttered roomtop scene with many small objects, the initial SAM mask often produces fragmented or overly fine-grained predictions, whereas our method yields cleaner object-level masks with more consistent identities.</p>
-                </article>
-
-                <article class="comparison-slide" data-dataset="Teatime">
-                  <span class="comparison-dataset">Teatime · LERF</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/teatime/00000_gt.png" alt="Teatime ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/teatime/00000_init.png" alt="Teatime SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel ">
-                      <img src="asset/slide/teatime/00000_refined.png" alt="Teatime refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Teatime scene. 
-                  When looking at the sheep and bear dolls, over-segmented masks are merged into object-level units.</p>
-                </article>
-                
-                <article class="comparison-slide" data-dataset="Ramen">
-                  <span class="comparison-dataset">Ramen · LERF</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/ramen/00001_gt.png" alt="Ramen ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/ramen/00001_init.png" alt="Ramen SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/ramen/00001_refined.png" alt="Ramen refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Ramen scene. While the initial SAM mask over-segments fine-grained texture patterns such as those on the room, our method suppresses these spurious fragments and recognizes them as part of a single coherent object.</p>
-                </article>
-
-                <article class="comparison-slide" data-dataset="Blue Sofa">
-                  <span class="comparison-dataset">Blue Sofa</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/blue_sofa/00027_gt.png" alt="Blue Sofa ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/blue_sofa/00027_init.png" alt="Blue Sofa SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/blue_sofa/00027_refined.png" alt="Blue Sofa refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Blue Sofa scene. 
-                    While the initial SAM mask produces fragmented predictions such as sunglasses and piggy-like doll, our method consolidates them into a cleaner and more coherent object-level segmentation.</p>
-                </article>
-
-                
-
-                <article class="comparison-slide" data-dataset="room">
-                  <span class="comparison-dataset">Room</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/room/00007_gt.png" alt="room ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/room/00007_init.png" alt="room SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/room/00007_refined.png" alt="room refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the room scene. While the initial SAM mask tends to produce unclean boundaries and fragmented parts for neighboring objects, our method refines them into clearer object-level segments with improved consistency.</p>
-                </article>
-
-                <article class="comparison-slide" data-dataset="Snacks">
-                  <span class="comparison-dataset">Snacks</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/snacks/00019_gt.png" alt="Snacks ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/snacks/00019_init.png" alt="Snacks SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/snacks/00019_refined.png" alt="Snacks refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">
-                    Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Snacks scene.
-                    While the initial SAM mask over-segments fine-grained patterns such as buttons on the calculator or pocky on the snack box, 
-                    our method successfully merge those fragments and recognizes them as part of a single coherent object.
-                  </p>
-                </article>
-
-                <article class="comparison-slide" data-dataset="Covered_desk">
-                  <span class="comparison-dataset">Covered Desk</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/covered_desk/00022_gt.png" alt="Covered Desk ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/covered_desk/00022_init.png" alt="Covered Desk SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/covered_desk/00022_refined.png" alt="Covered Desk refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">
-                    Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Covered Desk scene.
-                    In this cluttered scene with many adjacent objects, the initial SAM mask tends to generate fragmented or inconsistent object parts, whereas our method consolidates them into cleaner object-level masks with improved structural consistency.
-                  </p>
-                </article>
-
-                <!-- <article class="comparison-slide" data-dataset="Sedan">
-                  <span class="comparison-dataset">Sedan</span>
-                  <div class="comparison-grid">
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/sedan/00070_gt.png" alt="Sedan ground truth" loading="lazy"/>
-                      <figcaption>GT</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/sedan/00070_init.png" alt="Sedan SAM initial mask" loading="lazy"/>
-                      <figcaption>SAM Initial Mask</figcaption>
-                    </figure>
-                    <figure class="comparison-panel">
-                      <img src="asset/slide/sedan/00070_refined.png" alt="Sedan refined mask" loading="lazy"/>
-                      <figcaption>Refined Mask</figcaption>
-                    </figure>
-                  </div>
-                  <p class="comparison-caption">
-                    Comparison between the ground-truth annotation, the initial SAM mask, and our refined mask on the Sedan scene.
-                    In this cluttered scene with many adjacent objects, the initial SAM mask tends to generate fragmented or inconsistent object parts, 
-                    whereas our method consolidates them into cleaner object-level masks with improved structural consistency.
-                  </p>
-                </article> -->
-
-              </div>
-              <div class="comparison-slider-dots" aria-label="Qualitative comparison slides"></div>
+            <div class="refine-demo hero-demo" id="demo">
+            <div class="hero-demo-head">
+              <span class="hero-demo-eyebrow"><i class="fas fa-hand-pointer"></i> Interactive demo</span>
+              <span class="hero-demo-hint">Press play or drag the slider to replay Multi-Cue Mask Merging on one view. Hover a region to see how many SAM masks it was built from.</span>
             </div>
+            <div class="refine-demo-tabs" role="tablist" aria-label="Scene">
+              <button type="button" class="refine-demo-tab is-active" data-scene="figurines" data-caption="In this cluttered tabletop scene with many small objects, the initial SAM mask often produces fragmented or overly fine-grained predictions, whereas our method yields cleaner object-level masks with more consistent identities.">Figurines · LERF</button>
+              <button type="button" class="refine-demo-tab" data-scene="teatime" data-caption="When looking at the sheep and bear dolls, over-segmented masks are merged into object-level units.">Teatime · LERF</button>
+              <button type="button" class="refine-demo-tab" data-scene="ramen" data-caption="While the initial SAM mask over-segments fine-grained texture patterns such as those on the table, our method suppresses these spurious fragments and recognizes them as part of a single coherent object.">Ramen · LERF</button>
+              <button type="button" class="refine-demo-tab" data-scene="blue_sofa" data-caption="While the initial SAM mask produces fragmented predictions such as sunglasses and piggy-like doll, our method consolidates them into a cleaner and more coherent object-level segmentation.">Blue Sofa</button>
+              <button type="button" class="refine-demo-tab" data-scene="room" data-caption="While the initial SAM mask tends to produce unclean boundaries and fragmented parts for neighboring objects, our method refines them into clearer object-level segments with improved consistency.">Room</button>
+              <button type="button" class="refine-demo-tab" data-scene="snacks" data-caption="While the initial SAM mask over-segments fine-grained patterns such as buttons on the calculator or pocky on the snack box, our method successfully merges those fragments and recognizes them as part of a single coherent object.">Snacks</button>
+              <button type="button" class="refine-demo-tab" data-scene="covered_desk" data-caption="In this cluttered scene with many adjacent objects, the initial SAM mask tends to generate fragmented or inconsistent object parts, whereas our method consolidates them into cleaner object-level masks with improved structural consistency.">Covered Desk</button>
+            </div>
+
+            <div class="refine-demo-panels">
+              <div class="refine-demo-panel">
+                <div class="refine-demo-photo-frame">
+                  <img class="refine-demo-photo" alt="Input view" draggable="false"/>
+                </div>
+                <div class="refine-demo-panel-bar">
+                  <span class="refine-demo-panel-label">Input view</span>
+                </div>
+              </div>
+              <div class="refine-demo-panel">
+                <div class="refine-demo-stage">
+                  <canvas class="refine-demo-canvas" aria-label="MCM merge replay"></canvas>
+                  <div class="refine-demo-tooltip" hidden></div>
+                  <div class="refine-demo-loading">Loading…</div>
+                </div>
+                <div class="refine-demo-panel-bar">
+                  <span class="refine-demo-panel-label">SAM initial → MCM refined</span>
+                  <div class="refine-demo-views" role="group" aria-label="Right panel">
+                    <button type="button" class="refine-demo-view is-active" data-view="masks">Masks</button>
+                    <button type="button" class="refine-demo-view" data-view="overlay">Overlay</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="refine-demo-controls">
+              <button type="button" class="refine-demo-play" aria-label="Play"><i class="fas fa-play"></i></button>
+              <div class="refine-demo-slider-wrap">
+                <input type="range" class="refine-demo-slider" min="0" max="1" value="0" step="1" aria-label="Merge step"/>
+                <div class="refine-demo-ends"><span>SAM initial</span><span>Refined</span></div>
+              </div>
+            </div>
+            <p class="refine-demo-status" aria-live="polite"></p>
+            <p class="refine-demo-caption"></p>
+          </div>
           </div>
         </div>
       </div>
@@ -616,45 +491,9 @@
           </div>
         </div>
 
-        <div class="merge-dial-eyebrow"><i class="fas fa-hand-pointer"></i> Interactive Demo</div>
-        <h3 class="title is-4 has-text-centered merge-dial-title">Watch It Refine</h3>
-        <p class="refine-demo-intro has-text-centered">
-          Drag the slider (or press play) to replay MCM on one view: starting from the SAM masks, the pair with the
-          highest composite score \(S(i,j)\) is merged at every step until no pair passes \(\tau_{merge}\).
-          Hover over a region to see how many SAM masks it was built from.
+        <p class="refine-demo-pointer has-text-centered">
+          <a href="#demo"><i class="fas fa-play-circle"></i> See MCM merge masks step by step in the interactive demo at the top of the page</a>
         </p>
-        <div class="refine-demo reveal">
-          <div class="refine-demo-tabs" role="tablist" aria-label="Scene">
-            <button type="button" class="refine-demo-tab is-active" data-scene="figurines">Figurines · LERF</button>
-            <button type="button" class="refine-demo-tab" data-scene="teatime">Teatime · LERF</button>
-            <button type="button" class="refine-demo-tab" data-scene="ramen">Ramen · LERF</button>
-            <button type="button" class="refine-demo-tab" data-scene="blue_sofa">Blue Sofa</button>
-            <button type="button" class="refine-demo-tab" data-scene="room">Room</button>
-            <button type="button" class="refine-demo-tab" data-scene="snacks">Snacks</button>
-            <button type="button" class="refine-demo-tab" data-scene="covered_desk">Covered Desk</button>
-          </div>
-
-          <div class="refine-demo-stage">
-            <canvas class="refine-demo-canvas" aria-label="MCM merge replay"></canvas>
-            <img class="refine-demo-gt" alt="Ground truth" draggable="false"/>
-            <div class="refine-demo-tooltip" hidden></div>
-            <div class="refine-demo-loading">Loading…</div>
-          </div>
-
-          <div class="refine-demo-controls">
-            <button type="button" class="refine-demo-play" aria-label="Play"><i class="fas fa-play"></i></button>
-            <div class="refine-demo-slider-wrap">
-              <input type="range" class="refine-demo-slider" min="0" max="1" value="0" step="1" aria-label="Merge step"/>
-              <div class="refine-demo-ends"><span>SAM initial</span><span>Refined</span></div>
-            </div>
-            <div class="refine-demo-views" role="group" aria-label="Display">
-              <button type="button" class="refine-demo-view is-active" data-view="masks">Masks</button>
-              <button type="button" class="refine-demo-view" data-view="overlay">Overlay</button>
-              <button type="button" class="refine-demo-view" data-view="gt">GT</button>
-            </div>
-          </div>
-          <p class="refine-demo-status" aria-live="polite"></p>
-        </div>
 
         <h3 class="title is-4 has-text-centered contribution-subtitle">Contributions</h3>
         <div class="contribution-grid">
@@ -882,25 +721,6 @@
             </table>
           </div>
           <p class="quant-table-note has-text-centered"><strong>Bold</strong> = best, <span class="quant-underline">underlined</span> = second-best.</p>
-
-          <div class="stat-band reveal">
-            <div class="stat-tile">
-              <div class="stat-value">0.728<span class="stat-unit">mIoU</span></div>
-              <div class="stat-label">Best mask accuracy among all baselines</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-value">0.677<span class="stat-unit">mBIoU</span></div>
-              <div class="stat-label">Best boundary-aware accuracy</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-value">67<span class="stat-unit">masks</span></div>
-              <div class="stat-label">vs. 9,627 for Gaussian Grouping</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-value">28.6<span class="stat-unit">dB PSNR</span></div>
-              <div class="stat-label">No loss in photometric quality</div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
