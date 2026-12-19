@@ -472,6 +472,9 @@ function setupRefineDemo() {
 
     let data = null;          // merges.json
     let labels = null;        // Int16Array, SAM mask index per pixel (-1 none)
+    let unassigned = null;    // Uint8Array, 1 = no SAM mask (filled at the "reveal" step), or null
+    let revealed = true;      // uncovered pixels are shown once the fill step is reached
+    let regionCount = 0;
     let rgbPixels = null;     // Uint8ClampedArray of the photo
     let palette = [];
     let roots = null;         // SAM mask index -> current region representative
@@ -508,8 +511,11 @@ function setupRefineDemo() {
         const area = data.areas.slice();
         const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
         let last = -1;
+        let unions = 0;
+        revealed = !unassigned;
         for (let i = 0; i < k; i++) {
             const m = data.merges[i];
+            if (m.kind === 'reveal') { revealed = true; continue; }
             const ra = find(m.a), rb = find(m.b);
             if (ra === rb) continue;
             const keep = area[ra] >= area[rb] ? ra : rb;   // merged region keeps the larger one's colour
@@ -517,7 +523,10 @@ function setupRefineDemo() {
             parent[drop] = keep;
             area[keep] += area[drop];
             last = keep;
+            unions += 1;
         }
+        const visible = data.fill && !revealed ? data.fill.num_sam : n;
+        regionCount = visible - unions;
         roots = new Int32Array(n);
         memberCount = new Int32Array(n);
         for (let i = 0; i < n; i++) { roots[i] = find(i); memberCount[roots[i]] += 1; }
@@ -525,6 +534,7 @@ function setupRefineDemo() {
     }
 
     function regionAt(p) {
+        if (!revealed && unassigned[p]) return -1;
         const l = labels[p];
         return l < 0 ? -1 : roots[l];
     }
@@ -562,14 +572,21 @@ function setupRefineDemo() {
 
     function updateStatus() {
         const total = data.merges.length;
-        const regions = data.num_initial - step;
         let text;
         if (step === 0) {
-            text = `SAM initial: ${data.num_initial} masks`;
+            const n0 = data.fill ? data.fill.num_sam : data.num_initial;
+            text = `SAM initial: ${n0} masks` + (data.fill ? ` · ${(data.fill.unassigned * 100).toFixed(1)}% of pixels unassigned (black)` : '');
         } else {
             const m = data.merges[step - 1];
-            const why = m.kind === 'containment' ? 'containment merge' : `S(i,j) = ${m.score.toFixed(3)}`;
-            text = `Step ${step} / ${total} · ${why} · ${regions} masks`;
+            let why;
+            if (m.kind === 'reveal') {
+                why = `fill: ${data.fill.residual.length} uncovered regions (split with SAM point prompts), gaps join the nearest mask`;
+            } else if (m.kind === 'fill') {
+                why = `uncovered region attached · S(i,j) = ${m.score.toFixed(3)}`;
+            } else {
+                why = m.kind === 'containment' ? 'containment merge' : `S(i,j) = ${m.score.toFixed(3)}`;
+            }
+            text = `Step ${step} / ${total} · ${why} · ${regionCount} masks`;
             if (step === total) text += ` (refined; next best pair falls below τ = ${data.threshold})`;
         }
         status.textContent = text;
@@ -630,8 +647,15 @@ function setupRefineDemo() {
                 loadImage(base + 'labels.png'),
                 loadImage(base + 'rgb.jpg'),
             ]);
+            const unImg = json.fill ? await loadImage(base + 'unassigned.png') : null;
             if (token !== loadToken) return;
             data = json;
+            unassigned = null;
+            if (unImg) {
+                const up = pixelsOf(unImg);
+                unassigned = new Uint8Array(data.width * data.height);
+                for (let i = 0; i < unassigned.length; i++) unassigned[i] = up[i * 4] > 127 ? 1 : 0;
+            }
             const lp = pixelsOf(labImg);
             labels = new Int16Array(data.width * data.height);
             for (let i = 0; i < labels.length; i++) labels[i] = lp[i * 4] - 1;
