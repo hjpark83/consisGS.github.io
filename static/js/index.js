@@ -447,6 +447,12 @@ function setupRefineDemo() {
         room: { frame: '00007', label: 'Room' },
         snacks: { frame: '00019', label: 'Snacks' },
         covered_desk: { frame: '00022', label: 'Covered Desk' },
+        waldo_kitchen: { label: 'Waldo Kitchen' },
+        counter: { label: 'Counter' },
+        kitchen: { label: 'Kitchen' },
+        bonsai: { label: 'Bonsai' },
+        garden: { label: 'Garden' },
+        truck: { label: 'Truck' },
     };
 
     const canvas = demo.querySelector('.refine-demo-canvas');
@@ -476,6 +482,7 @@ function setupRefineDemo() {
     let flashRoot = -1;
     let timer = null;
     let loadToken = 0;
+    let started = false;      // first load done (scroll into view or a tab click)
 
     function loadImage(src) {
         return new Promise((resolve, reject) => {
@@ -586,7 +593,7 @@ function setupRefineDemo() {
         if (!data) return;
         if (step >= data.merges.length) setStep(0);
         const total = data.merges.length;
-        const interval = Math.max(60, Math.min(450, 6000 / Math.max(total, 1)));
+        const interval = Math.max(100, Math.min(600, 10000 / Math.max(total, 1)));   // ~10 s per replay
         timer = window.setInterval(() => {
             if (step >= data.merges.length) { stop(); return; }
             setStep(step + 1);
@@ -653,7 +660,8 @@ function setupRefineDemo() {
     leftBtns.forEach((b) => b.addEventListener('click', () => setLeft(b.dataset.left)));
     tabs.forEach((tab) => tab.addEventListener('click', () => {
         tabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-        loadScene(tab.dataset.scene);
+        started = true;
+        loadScene(tab.dataset.scene).then(() => { if (data && currentKey === tab.dataset.scene) play(); });
     }));
 
     canvas.addEventListener('mousemove', (ev) => {
@@ -683,7 +691,6 @@ function setupRefineDemo() {
     });
 
     // Start when the demo first scrolls into view, then autoplay once.
-    let started = false;
     const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
             if (e.isIntersecting && !started) {
