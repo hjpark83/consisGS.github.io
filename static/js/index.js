@@ -445,7 +445,7 @@ function setupRefineDemo() {
         blue_sofa: { frame: '00027', label: 'Blue Sofa' },
         teatime: { frame: '00000', label: 'Teatime' },
         room: { frame: '00007', label: 'Room' },
-        snacks: { frame: '00019', label: 'Snacks' },
+        snacks: { frame: '00000', label: 'Snacks' },
         covered_desk: { frame: '00022', label: 'Covered Desk' },
         waldo_kitchen: { label: 'Waldo Kitchen' },
         counter: { label: 'Counter' },

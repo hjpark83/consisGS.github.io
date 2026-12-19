@@ -331,12 +331,12 @@
               <button type="button" class="refine-demo-tab is-active" data-scene="figurines" data-caption="In this cluttered tabletop scene with many small objects, the initial SAM mask often produces fragmented or overly fine-grained predictions, whereas our method yields cleaner object-level masks with more consistent identities.">Figurines</button>
               <button type="button" class="refine-demo-tab" data-scene="teatime" data-caption="When looking at the sheep and bear dolls, over-segmented masks are merged into object-level units.">Teatime</button>
               <button type="button" class="refine-demo-tab" data-scene="ramen" data-caption="While the initial SAM mask over-segments fine-grained texture patterns such as those on the table, our method suppresses these spurious fragments and recognizes them as part of a single coherent object.">Ramen</button>
-              <button type="button" class="refine-demo-tab" data-scene="waldo_kitchen" data-caption="SAM masks every spice jar on the wall racks separately and splits the coffee carafe into lid and glass. MCM merges each rack row into one region and the carafe into one object.">Waldo Kitchen</button>
+              <button type="button" class="refine-demo-tab" data-scene="waldo_kitchen" data-caption="SAM splits the oil and vinegar bottles into labels, caps and glass, and the soap dispenser into pump and bottle. MCM merges each back into one object, while the bottles standing next to each other stay apart.">Waldo Kitchen</button>
               <span class="video-tab-break" aria-hidden="true"></span>
               <span class="video-tab-group">Mip-NeRF 360</span>
               <button type="button" class="refine-demo-tab" data-scene="counter" data-caption="On a crowded kitchen counter, the printed egg carton and the rolling pin come out of SAM as many label-sized pieces; multi-cue merging puts each back together as one object while keeping neighbouring items apart.">Counter</button>
-              <button type="button" class="refine-demo-tab" data-scene="kitchen" data-caption="The Lego bulldozer is broken by SAM into tracks, wheels, bucket and dozens of small bricks. Feature, depth and edge cues agree that they form one object, so MCM merges them into a single bulldozer mask.">Kitchen</button>
-              <button type="button" class="refine-demo-tab" data-scene="bonsai" data-caption="SAM splits the bonsai's canopy into many separate blossom clusters. MCM merges them into one tree, while the pot and the table underneath stay separate objects.">Bonsai</button>
+              <button type="button" class="refine-demo-tab" data-scene="kitchen" data-caption="Seen from the front, the Lego bulldozer comes out of SAM as wheels, axles and dozens of bricks. Feature, depth and edge cues agree that they form one object, so MCM merges them into a single bulldozer mask.">Kitchen</button>
+              <button type="button" class="refine-demo-tab" data-scene="bonsai" data-caption="SAM splits the bonsai's canopy into many separate blossom clusters. MCM merges them into one tree, while the pot, the table and the boxes behind it stay separate objects.">Bonsai</button>
               <span class="video-tab-break" aria-hidden="true"></span>
               <span class="video-tab-group">Tanks &amp; Temples</span>
               <button type="button" class="refine-demo-tab" data-scene="truck" data-caption="SAM separates the truck's door from the rest of the body and breaks the wheel into tyre, hub and bolt holes. MCM merges the door into the body and the wheel pieces into one wheel.">Truck</button>
@@ -344,7 +344,7 @@
               <span class="video-tab-group">Captured</span>
               <button type="button" class="refine-demo-tab" data-scene="blue_sofa" data-caption="While the initial SAM mask produces fragmented predictions such as sunglasses and piggy-like doll, our method consolidates them into a cleaner and more coherent object-level segmentation.">Blue Sofa</button>
               <button type="button" class="refine-demo-tab" data-scene="room" data-caption="While the initial SAM mask tends to produce unclean boundaries and fragmented parts for neighboring objects, our method refines them into clearer object-level segments with improved consistency.">Room</button>
-              <button type="button" class="refine-demo-tab" data-scene="snacks" data-caption="While the initial SAM mask over-segments fine-grained patterns such as buttons on the calculator or pocky on the snack box, our method successfully merges those fragments and recognizes them as part of a single coherent object.">Snacks</button>
+              <button type="button" class="refine-demo-tab" data-scene="snacks" data-caption="While the initial SAM mask over-segments fine-grained patterns such as the calculator's buttons, the printing on the snack box or the scales of the dragon fruit, our method merges those fragments into one coherent object each.">Snacks</button>
               <button type="button" class="refine-demo-tab" data-scene="covered_desk" data-caption="In this cluttered scene with many adjacent objects, the initial SAM mask tends to generate fragmented or inconsistent object parts, whereas our method consolidates them into cleaner object-level masks with improved structural consistency.">Covered Desk</button>
             </div>
 
@@ -624,20 +624,31 @@
           </div>
           <div class="switch-panel video-gallery" data-mode="masks" hidden>
             <div class="video-tabs" role="tablist" aria-label="Scene">
-              <button type="button" class="video-tab is-active" data-scene="room" data-src="static/videos/results/consistency_room.mp4">Room</button>
+              <span class="video-tab-group">LERF</span>
+              <button type="button" class="video-tab is-active" data-scene="lerf__figurines" data-src="static/videos/results/consistency_lerf__figurines.mp4">Figurines</button>
+              <button type="button" class="video-tab" data-scene="lerf__teatime" data-src="static/videos/results/consistency_lerf__teatime.mp4">Teatime</button>
+              <button type="button" class="video-tab" data-scene="lerf__ramen" data-src="static/videos/results/consistency_lerf__ramen.mp4">Ramen</button>
+              <span class="video-tab-break" aria-hidden="true"></span>
+              <span class="video-tab-group">Mip-NeRF 360</span>
+              <button type="button" class="video-tab" data-scene="mip360__counter" data-src="static/videos/results/consistency_mip360__counter.mp4">Counter</button>
+              <button type="button" class="video-tab" data-scene="mip360__kitchen" data-src="static/videos/results/consistency_mip360__kitchen.mp4">Kitchen</button>
+              <button type="button" class="video-tab" data-scene="mip360__bonsai" data-src="static/videos/results/consistency_mip360__bonsai.mp4">Bonsai</button>
+              <span class="video-tab-break" aria-hidden="true"></span>
+              <span class="video-tab-group">Captured</span>
+              <button type="button" class="video-tab" data-scene="room" data-src="static/videos/results/consistency_room.mp4">Room</button>
               <button type="button" class="video-tab" data-scene="covered_desk" data-src="static/videos/results/consistency_covered_desk.mp4">Covered Desk</button>
               <button type="button" class="video-tab" data-scene="snacks" data-src="static/videos/results/consistency_snacks.mp4">Snacks</button>
               <button type="button" class="video-tab" data-scene="table" data-src="static/videos/results/consistency_table.mp4">Table</button>
               <button type="button" class="video-tab" data-scene="blue_sofa" data-src="static/videos/results/consistency_blue_sofa.mp4">Blue Sofa</button>
             </div>
             <div class="video-frame">
-              <video class="gallery-video" data-lazy-src="static/videos/results/consistency_room.mp4" muted loop playsinline preload="none"></video>
+              <video class="gallery-video" data-lazy-src="static/videos/results/consistency_lerf__figurines.mp4" muted loop playsinline preload="none"></video>
             </div>
             <div class="video-legend">
               <span>Input view</span><span>Original masks (per view)</span><span>Ours (3D-consistent IDs)</span>
             </div>
             <p class="figure-card-caption">
-              Every training view, one after another. The original masks are predicted per view and get arbitrary colours, so the same object changes colour from frame to frame. Our IDs live on the Gaussians: an object keeps one colour across all viewpoints, and every pixel is assigned to an object.
+              Training views one after another (on the benchmarks, 40 evenly spaced views). The original masks are predicted per view and get arbitrary colours, so the same object changes colour from frame to frame. Our IDs live on the Gaussians: an object keeps one colour across all viewpoints, and every pixel is assigned to an object.
             </p>
           </div>
           <div class="switch-panel" data-mode="gg" hidden>
