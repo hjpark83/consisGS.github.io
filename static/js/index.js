@@ -439,6 +439,7 @@ function setupRefineDemo() {
     const demo = document.querySelector('.refine-demo');
     if (!demo) return;
 
+    const REFINE_VERSION = '20261221b';
     const scenes = {
         figurines: { frame: '00005', label: 'Figurines' },
         ramen: { frame: '00001', label: 'Ramen' },
@@ -630,7 +631,7 @@ function setupRefineDemo() {
         leftBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.left === which));
         if (!currentKey) return;
         const scene = scenes[currentKey];
-        photo.src = which === 'gt' ? `asset/slide/${currentKey}/${scene.frame}_gt.png` : `asset/refine/${currentKey}/rgb.jpg`;
+        photo.src = which === 'gt' ? `asset/slide/${currentKey}/${scene.frame}_gt.png` : `asset/refine/${currentKey}/rgb.jpg?v=${REFINE_VERSION}`;
         photo.alt = `${scene.label} ${which === 'gt' ? 'ground truth' : 'input view'}`;
     }
 
@@ -639,15 +640,16 @@ function setupRefineDemo() {
         stop();
         const scene = scenes[key];
         const base = `asset/refine/${key}/`;
+        const v = `?v=${REFINE_VERSION}`;  // bump when replays change: browsers cache them for 10 min+
         loading.hidden = false;
         loading.textContent = 'Loading…';
         try {
             const [json, labImg, rgbImg] = await Promise.all([
-                fetch(base + 'merges.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-                loadImage(base + 'labels.png'),
-                loadImage(base + 'rgb.jpg'),
+                fetch(base + 'merges.json' + v).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+                loadImage(base + 'labels.png' + v),
+                loadImage(base + 'rgb.jpg' + v),
             ]);
-            const unImg = json.fill ? await loadImage(base + 'unassigned.png') : null;
+            const unImg = json.fill ? await loadImage(base + 'unassigned.png' + v) : null;
             if (token !== loadToken) return;
             data = json;
             unassigned = null;
