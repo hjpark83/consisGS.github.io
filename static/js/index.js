@@ -439,7 +439,7 @@ function setupRefineDemo() {
     const demo = document.querySelector('.refine-demo');
     if (!demo) return;
 
-    const REFINE_VERSION = '20261221b';
+    const REFINE_VERSION = '20261221c';
     const scenes = {
         figurines: { frame: '00005', label: 'Figurines' },
         ramen: { frame: '00001', label: 'Ramen' },
