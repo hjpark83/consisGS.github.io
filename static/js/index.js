@@ -439,7 +439,7 @@ function setupRefineDemo() {
     const demo = document.querySelector('.refine-demo');
     if (!demo) return;
 
-    const REFINE_VERSION = '20261221d';
+    const REFINE_VERSION = '20261224a';
     const scenes = {
         figurines: { frame: '00005', label: 'Figurines' },
         ramen: { frame: '00001', label: 'Ramen' },
@@ -454,6 +454,13 @@ function setupRefineDemo() {
         bonsai: { label: 'Bonsai' },
         garden: { label: 'Garden' },
         truck: { label: 'Truck' },
+        family: { label: 'Family' },
+        francis: { label: 'Francis' },
+        horse: { label: 'Horse' },
+        bear: { label: 'Bear' },
+        camping_box: { label: 'Camping Box' },
+        dolls: { label: 'Dolls' },
+        perfume: { label: 'Perfume' },
     };
 
     const canvas = demo.querySelector('.refine-demo-canvas');
