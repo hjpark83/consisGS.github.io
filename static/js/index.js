@@ -439,7 +439,7 @@ function setupRefineDemo() {
     const demo = document.querySelector('.refine-demo');
     if (!demo) return;
 
-    const REFINE_VERSION = '20261224b';
+    const REFINE_VERSION = '20261227a';
     const scenes = {
         figurines: { frame: '00005', label: 'Figurines' },
         ramen: { frame: '00001', label: 'Ramen' },
@@ -458,6 +458,7 @@ function setupRefineDemo() {
         francis: { label: 'Francis' },
         horse: { label: 'Horse' },
         lighthouse: { label: 'Lighthouse' },
+        playground: { label: 'Playground' },
         bear: { label: 'Bear' },
         camping_box: { label: 'Camping Box' },
         dolls: { label: 'Dolls' },
